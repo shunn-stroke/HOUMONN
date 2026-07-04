@@ -402,12 +402,29 @@
             box-shadow: var(--shadow);
         }
 
-        .hero-image img {
+        .hero-slider {
+            position: relative;
             width: 100%;
-            height: auto;
-            display: block;
+            aspect-ratio: 3 / 4;
+        }
+
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
             object-fit: cover;
-            aspect-ratio: 4/3;
+            object-position: top center;
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+
+        .hero-slide.is-landscape {
+            object-position: center center;
+        }
+
+        .hero-slide.active {
+            opacity: 1;
         }
 
         /* ===== 特徴ピラーカード ===== */
@@ -2798,7 +2815,13 @@
             </a>
         </div>
         <div class="hero-image">
-            <img src="代表ヒーロー.jpg" alt="STROKE LABの訪問リハビリ実施場面">
+            <div class="hero-slider">
+                <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/ca6f1486421e99be717b8e996b655d6b.png" alt="STROKE LABの訪問リハビリ実施場面" class="hero-slide active">
+                <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/40c1a3feb421a534cfc77a72d5502970.png" alt="STROKE LABの訪問リハビリ実施場面" class="hero-slide">
+                <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/df3f7ad76fd37adbe2fa756452fd4382.png" alt="STROKE LABの訪問リハビリ実施場面" class="hero-slide">
+                <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/63ac5dbe224c1ff0d7218da587ac6947.png" alt="STROKE LABの訪問リハビリ実施場面" class="hero-slide">
+                <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/a65e51e0e11ddd791c8a53ce2c46c2b0.jpg" alt="STROKE LABの訪問リハビリ実施場面" class="hero-slide is-landscape">
+            </div>
         </div>
     </div>
 </section>
@@ -2861,24 +2884,24 @@
                     <div class="reason-body">
                         <p>教科書になるほどの確かな知識と、臨床の最前線で培った経験。この両方を兼ね備えたスタッフが専任で担当するからこそ、判断の迷いをなくし、最短距離で目標へ導くことができます。</p>
                         <div style="display: flex; gap: 10px; justify-content: center;">
-                            <img src="講習会.png" alt="講習会" class="reason-img" style="max-width: 50%;">
-                            <img src="基礎ハンド.png" alt="基礎ハンド" class="reason-img" style="max-width: 50%;">
+                            <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/38f59762542f0a8760b7c3560a7e75de.png" alt="講習会" class="reason-img" style="max-width: 50%;">
+                            <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/e6f0b4e69d134a2d0a075e1d57007ba3.png" alt="基礎ハンド" class="reason-img" style="max-width: 50%;">
                         </div>
 
                         <div class="reason-subtitle">STROKE LABが執筆した書籍</div>
                         <div style="display: flex; gap: 10px; justify-content: center; align-items: flex-end; max-width: 90%; margin: 0 auto;">
-                            <a href="https://amzn.asia/d/aFnIHMQ" target="_blank" style="flex: 1;"><img src="動作分析.jpg" alt="動作分析" class="reason-img" style="width: 100%;"></a>
-                            <a href="https://amzn.asia/d/0XXfTAa" target="_blank" style="flex: 1;"><img src="機能回復.jpg" alt="機能回復" class="reason-img" style="width: 100%;"></a>
-                            <a href="https://amzn.asia/d/1XbStHR" target="_blank" style="flex: 1;"><img src="機能解剖.jpg" alt="機能解剖" class="reason-img" style="width: 100%;"></a>
-                            <a href="https://amzn.asia/d/fVFgYYL" target="_blank" style="flex: 1;"><img src="パーキン書籍.png" alt="パーキン書籍" class="reason-img" style="width: 100%;"></a>
+                            <a href="https://amzn.asia/d/aFnIHMQ" target="_blank" style="flex: 1;"><img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/ab950d61419570f0aad92d189695bbc8.jpg" alt="動作分析" class="reason-img" style="width: 100%;"></a>
+                            <a href="https://amzn.asia/d/0XXfTAa" target="_blank" style="flex: 1;"><img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/491deef7c89cd67115c638af77c5f757.jpg" alt="機能回復" class="reason-img" style="width: 100%;"></a>
+                            <a href="https://amzn.asia/d/1XbStHR" target="_blank" style="flex: 1;"><img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/3b89f1c378b5f2b5824fb91c8d939ea1.jpg" alt="機能解剖" class="reason-img" style="width: 100%;"></a>
+                            <a href="https://amzn.asia/d/fVFgYYL" target="_blank" style="flex: 1;"><img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/95630f7d291bc8464031888bb43a6938.png" alt="パーキン書籍" class="reason-img" style="width: 100%;"></a>
                         </div>
                         <p style="text-align: center; font-size: 0.85rem; color: var(--primary); margin-top: 10px;">※書籍画像をクリックするとAmazonの商品ページに移動します</p>
                         <p>STROKE LABが執筆したこれら4冊の専門書は、全国の理学療法士・作業療法士から支持され、Amazonリハビリテーション医学カテゴリでベストセラーとなっています。<br>私たちの訪問リハビリは、書籍で体系化された専門知識を土台に、脳卒中後遺症やパーキンソン病など神経疾患の方々へ、科学的根拠に基づいた質の高いサービスを提供しています。入院中から在宅生活まで、一貫した専門的視点でサポートできることが当社の強みです。</p>
 
                         <div class="reason-subtitle">世界理学療法士連盟学会での<br class="sp-only">発表実績</div>
                         <div style="display: flex; gap: 10px; justify-content: center;">
-                            <img src="sekai.jpg" alt="世界学会" class="reason-img" style="max-width: 50%;">
-                            <img src="世界.png" alt="世界学会" class="reason-img" style="max-width: 50%;">
+                            <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/sekai-scaled.jpg" alt="世界学会" class="reason-img" style="max-width: 50%;">
+                            <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/c086b3008aca0efa8f2ded065d6afb50.png" alt="世界学会" class="reason-img" style="max-width: 50%;">
                         </div>
                         <p>国際学会で認められた専門技術を、あなたのご自宅で。世界理学療法士連盟学会での発表者が直接担当する、機能特化型訪問リハビリテーション。世界水準の知見と、お一人おひとりに合わせた丁寧なアプローチでサポートいたします。</p>
 
@@ -2887,9 +2910,9 @@
                         <p>「どの筋肉が、どのタイミングで、どれくらい頑張っているか」をモニターで一緒に確認しながら進めるセラピーは、ご自身の体の使い方のクセがひと目で分かります。なんとなく動かすのではなく、科学的なデータに基づいて進めるからこそ、麻痺の回復や歩きやすさへの近道になります。</p>
                         <p>私たちは、より良いセラピー方法を見つけるため筋電図を用いた研究も日々行っています。その最新の成果を皆さんのセラピーに活かし、あなたの「もう一度、自分でやりたい」という想いを全力でサポートします。</p>
                         <div style="display: flex; gap: 10px; justify-content: center; max-width: 70%; margin: 0 auto;">
-                            <img src="筋電図2.png?v=2" alt="筋電図" class="reason-img" style="max-width: 33%;">
-                            <img src="筋電図.png?v=2" alt="筋電図" class="reason-img" style="max-width: 33%;">
-                            <img src="波形.png" alt="波形" class="reason-img" style="max-width: 33%;">
+                            <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/26a2ad480371eea2b79f40c5b1f5d39f.png" alt="筋電図" class="reason-img" style="max-width: 33%;">
+                            <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/1aeadbeba996f9b2a764951725bfaf3e.png" alt="筋電図" class="reason-img" style="max-width: 33%;">
+                            <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/9aa6a58a5cc41d04223ac1432d44a909.png" alt="波形" class="reason-img" style="max-width: 33%;">
                         </div>
                     </div>
                 </div>
@@ -2908,7 +2931,7 @@
 
                         <div class="reason-subtitle">STROKE LABの評価３つの視点</div>
                         <div style="text-align: center; margin: 40px 0;">
-                            <img src="要素.png" alt="動作・姿勢・環境の3要素" style="max-width: 100%; height: auto;">
+                            <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/f51c66656527cd40741236fcfbe9d4eb.png" alt="動作・姿勢・環境の3要素" style="max-width: 100%; height: auto;">
                         </div>
                         <div class="venn-description">
                             <p>インソールや床マットは一時的な助けになりますが、それではフローリングに出るたびに同じ問題が繰り返されます。STROKE LABが目指すのは、道具に頼らず身体そのものを環境に適応させることです。</p>
@@ -2917,7 +2940,7 @@
                         <!-- フローリング歩行における姿勢連鎖分析 -->
                         <div class="flooring-table-container">
                             <h4>フローリング歩行における姿勢連鎖分析</h4>
-                            <img src="フローリングの床.png" alt="フローリング歩行における姿勢連鎖分析" style="width: 100%; height: auto;">
+                            <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/5b131cd6dc67fb73ec927d6a26506128.png" alt="フローリング歩行における姿勢連鎖分析" style="width: 100%; height: auto;">
                         </div>
 
                         <!-- フローリング歩行へのアプローチ -->
@@ -2933,7 +2956,7 @@
                                         <p style="margin-bottom: 0;">後ろに下がる動きは、足首の動きや足の出し方を整理しやすく、「足がどう着いているか」をご本人が感じ取りやすいという利点があります。結果として、膝の不安定さが軽くなるケースがあります。</p>
                                     </div>
                                     <div style="flex: 0 0 180px; align-self: center;">
-                                        <img src="アプローチ1.png" alt="動作へのアプローチ" style="width: 100%; height: auto; border-radius: 8px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/20cea3e6aac3074d56b21bf171981f14.png" alt="動作へのアプローチ" style="width: 100%; height: auto; border-radius: 8px;">
                                     </div>
                                 </div>
                             </div>
@@ -2947,7 +2970,7 @@
                                         <p style="margin-bottom: 0;">当施設では膝の動きだけを見るのではなく、上半身の位置や呼吸の使い方も含めて「楽に立てる支え方」や「歩くときに体重がどこに乗るか」を整えていきます。これにより、膝に集中しやすい負担を分散し、歩行の安定につなげることを目指します。</p>
                                     </div>
                                     <div style="flex: 0 0 180px; align-self: center;">
-                                        <img src="姿勢.png" alt="姿勢へのアプローチ" style="width: 100%; height: auto; border-radius: 8px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/adb05ff09e1f51dce1f07b21f2b766f0.png" alt="姿勢へのアプローチ" style="width: 100%; height: auto; border-radius: 8px;">
                                     </div>
                                 </div>
                             </div>
@@ -2962,8 +2985,8 @@
                                         <p style="margin-bottom: 0;">また、STROKELABのセラピーでは当施設で開発したさまざまな道具を活用し、異なる環境に身体を適応させるトレーニングを行っています。床だけでなく、どんな環境でも安心して動ける身体づくりを目指します。</p>
                                     </div>
                                     <div style="flex: 0 0 280px; align-self: center; display: flex; gap: 10px;">
-                                        <img src="アプローチ3.png" alt="環境へのアプローチ" style="width: 50%; height: auto; border-radius: 8px;">
-                                        <img src="道具.jpg" alt="道具を活用したトレーニング" style="width: 50%; height: auto; border-radius: 8px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/07871c5e31cfff77efbdd94459c0b042.png" alt="環境へのアプローチ" style="width: 50%; height: auto; border-radius: 8px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/e370956f0cf36b5b216d16d26ef272b9.png" alt="道具を活用したトレーニング" style="width: 50%; height: auto; border-radius: 8px;">
                                     </div>
                                 </div>
                             </div>
@@ -2993,9 +3016,9 @@
                                 <div class="therapy-item">
                                     <p style="text-align: center; margin-bottom: 10px; font-weight: bold;">脳梗塞セラピーの例</p>
                                     <div class="therapy-item-images" style="display: flex; gap: 10px;">
-                                        <img src="移乗２.png" alt="脳梗塞セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
-                                        <img src="重症セラピー.png" alt="脳梗塞セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
-                                        <img src="移乗.png" alt="脳梗塞セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/0411e35744532b21e65b825a4a53de22.png" alt="脳梗塞セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/874adff119f4d58f1daf5caa15f13dca.png" alt="脳梗塞セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/03be638e29be3e2654277a3f576b0fac.png" alt="脳梗塞セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
                                     </div>
                                 </div>
                             </div>
@@ -3010,9 +3033,9 @@
                                 <div class="therapy-item">
                                     <p style="text-align: center; margin-bottom: 10px; font-weight: bold;">脳出血セラピーの例</p>
                                     <div class="therapy-item-images" style="display: flex; gap: 10px;">
-                                        <img src="上肢3.png" alt="脳出血セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
-                                        <img src="上肢4 (2).png" alt="脳出血セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
-                                        <img src="上肢5.png" alt="脳出血セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/5f7a9341e67cdcdc173bd0ae1e70eb23.png" alt="脳出血セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/40188aad46f329e7d023e4e4771ec1b8.png" alt="脳出血セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/5bd10ad770faf5690b3d3d484d61c03c.png" alt="脳出血セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
                                     </div>
                                 </div>
                             </div>
@@ -3028,9 +3051,9 @@
                                 <div class="therapy-item">
                                     <p style="text-align: center; margin-bottom: 10px; font-weight: bold;">パーキンソン病セラピーの例</p>
                                     <div class="therapy-item-images" style="display: flex; gap: 10px;">
-                                        <img src="セラピー7.png" alt="パーキンソン病セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
-                                        <img src="パーキンアプローチ.png" alt="パーキンソン病セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
-                                        <img src="PD.png" alt="パーキンソン病セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/PD.png" alt="パーキンソン病セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/e7df7d5fc692cdd01b9723d8465f3252.png" alt="パーキンソン病セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
+                                        <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/5f1593766a5ed650dcb7a04254da0289-scaled.png" alt="パーキンソン病セラピーの例" style="flex: 1; max-width: 33%; height: auto; border-radius: 5px;">
                                     </div>
                                 </div>
                             </div>
@@ -3066,8 +3089,8 @@
                         <p>土曜・日曜・祝日も対応しているため、平日多忙な方でも計画を崩さずリハビリを継続できます。ご家族の見学や家族指導もしやすい環境です。</p>
                         <p>また、入所先の施設まで専門セラピストが伺い、お部屋やリハビリ室で身体機能に特化したリハビリを提供します。保険では対応が難しい病院・施設への訪問も、全員が病院での経験を積んだスタッフのためスムーズに利用を開始できます。</p>
                         <div style="display: flex; gap: 15px; justify-content: center; margin-top: 20px; flex-wrap: wrap;">
-                            <img src="tuyomi2.png" alt="カレンダー" style="max-width: 150px; width: 100%; height: auto;">
-                            <img src="施設.png" alt="施設" style="max-width: 150px; width: 100%; height: auto;">
+                            <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/tuyomi2-1.png" alt="カレンダー" style="max-width: 150px; width: 100%; height: auto;">
+                            <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/3808bff066cc12ffa8593441ae6c984f.png" alt="施設" style="max-width: 150px; width: 100%; height: auto;">
                         </div>
                     </div>
                 </div>
@@ -3086,7 +3109,7 @@
                                 <p>訪問リハビリを継続してご利用頂いている方に限り、メールや電話での質問をセラピー時間以外にもご対応します。<span style="color: var(--primary); font-weight: 700;">（※対応できる時間・頻度には限りがあります）</span></p>
                             </div>
                             <div class="img-area" style="width: 25%; max-width: 150px;">
-                                <img src="相談.png" alt="相談">
+                                <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/20dcba798969524c918045c56dc12237.png" alt="相談">
                             </div>
                         </div>
                         <div style="background: #fff; padding: 20px; margin-top: 20px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
@@ -3137,7 +3160,7 @@
             <p style="text-align: center; font-size: 0.85rem; color: var(--primary); margin-top: 10px;">※各疾患名をクリックすると詳しい解説記事をご覧いただけます</p>
             <p style="text-align: center; font-size: 0.95rem; color: var(--text-light); margin-top: 15px;">※上記以外の疾患にも対応しております。お気軽にご相談ください。</p>
             <p class="targets-summary">中枢神経系疾患・整形疾患問わず、成人から小児まで幅広い疾患の身体の悩みに対してご対応可能です。</p>
-            <img src="対象.png" alt="対象者" style="display: block; max-width: 50%; margin: 40px auto 0;">
+            <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/cd47fac3929ef86aa7ea6eb309293459.png" alt="対象者" style="display: block; max-width: 50%; margin: 40px auto 0;">
             <p class="targets-note">※お身体の状態により当施設でのセラピーに限界がある場合、お断りさせていただくこともあります。</p>
         </div>
     </div>
@@ -3241,7 +3264,7 @@
                         <span>豊島区</span><span>中野区</span><span>練馬区</span><span>文京区</span>
                         <span>港区</span><span>目黒区</span>
                     </div>
-                    <img src="東京エリア.png" alt="東京エリアマップ" class="area-img">
+                    <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/36878382ad6ff351df874b6fd2d6deab-1.png" alt="東京エリアマップ" class="area-img">
                 </div>
             </div>
 
@@ -3259,7 +3282,7 @@
                         <span>羽曳野市</span><span>尼崎市</span><span>西宮市</span><span>芦屋市</span>
                         <span>神戸市東灘区</span><span>神戸市灘区</span>
                     </div>
-                    <img src="大阪エリア.png" alt="大阪エリアマップ" class="area-img">
+                    <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/d6ea9eedcc207b5f60b8dba86c30f467-1.png" alt="大阪エリアマップ" class="area-img">
                 </div>
             </div>
         </div>
@@ -3283,31 +3306,31 @@
         <div class="store-grid">
             <!-- 世田谷店 -->
             <div class="store-card">
-                <img src="世田谷.jpg" alt="世田谷店">
+                <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/43b7919acfa30aed2d8abd7e471ee6c1.jpg" alt="世田谷店">
                 <h3>世田谷店</h3>
                 <div class="store-thumbs">
-                    <div class="store-placeholder">coming soon</div>
-                    <div class="store-placeholder">coming soon</div>
+                    <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/2B6B75C2-8AD5-4C39-81EC-41A9CE1F876B.png" alt="世田谷店内1" onclick="openImageModal(this.src)">
+                    <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/7E81AFE3-4FF3-45C2-9B89-51254A320E40.png" alt="世田谷店内2" onclick="openImageModal(this.src)">
                 </div>
             </div>
 
             <!-- 御茶ノ水店 -->
             <div class="store-card">
-                <img src="本郷.jpg" alt="御茶ノ水店">
+                <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/1bb2b9647332efb69d292850fa909546.jpg" alt="御茶ノ水店">
                 <h3>御茶ノ水店</h3>
                 <div class="store-thumbs">
-                    <img src="御茶ノ水店内.webp" alt="御茶ノ水店内1" onclick="openImageModal(this.src)">
-                    <img src="御茶ノ水店内2.jpg" alt="御茶ノ水店内2" onclick="openImageModal(this.src)">
+                    <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/35a96a01a5cd483510ad7d1b00c48252.png" alt="御茶ノ水店内1" onclick="openImageModal(this.src)">
+                    <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/b1cc97cd613d23cf1245bccb1c7467b9-scaled.jpg" alt="御茶ノ水店内2" onclick="openImageModal(this.src)">
                 </div>
             </div>
 
             <!-- 大阪店 -->
             <div class="store-card">
-                <img src="大阪.jpg" alt="大阪店">
+                <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/d94e2bd03b47df834f730d36fcc603a7.jpg" alt="大阪店">
                 <h3>大阪店</h3>
                 <div class="store-thumbs">
-                    <img src="大阪店内.jpg" alt="大阪店内1" onclick="openImageModal(this.src)">
-                    <img src="大阪店内２.jpg" alt="大阪店内2" onclick="openImageModal(this.src)">
+                    <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/5bd9532b98ec713bb5a6581a0a41c224-scaled.jpg" alt="大阪店内1" onclick="openImageModal(this.src)">
+                    <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/1428ef01ccacdb854fe8c55b6cf25b87-scaled.jpg" alt="大阪店内2" onclick="openImageModal(this.src)">
                 </div>
             </div>
         </div>
@@ -3518,7 +3541,7 @@
                     </div>
                 </div>
                 <div class="flow-img-wrap">
-                    <img src="流れ１.png" alt="お問い合わせ" class="flow-img">
+                    <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/8c611aa6943c32b3b125ab23a32471e8-scaled.png" alt="お問い合わせ" class="flow-img">
                 </div>
             </div>
 
@@ -3534,7 +3557,7 @@
                     </div>
                 </div>
                 <div class="flow-img-wrap">
-                    <img src="流れ２.png" alt="日程調整" class="flow-img">
+                    <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/100174f15e7bdba21cb0e41dee859405.png" alt="日程調整" class="flow-img">
                 </div>
             </div>
 
@@ -3550,7 +3573,7 @@
                     </div>
                 </div>
                 <div class="flow-img-wrap">
-                    <img src="流れ３.png" alt="無料相談" class="flow-img">
+                    <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/7339328c7173d107ae74f7255ff0a869-scaled.png" alt="無料相談" class="flow-img">
                 </div>
             </div>
 
@@ -3566,7 +3589,7 @@
                     </div>
                 </div>
                 <div class="flow-img-wrap">
-                    <img src="流れ４.png" alt="次回予約" class="flow-img">
+                    <img src="https://www.stroke-lab.com/wp-content/uploads/2026/07/2ec1ba60ef4cbec88c034473a78b4309-scaled.png" alt="次回予約" class="flow-img">
                 </div>
             </div>
         </div>
@@ -3733,7 +3756,18 @@
 
     countUpElements.forEach(el => countUpObserver.observe(el));
 
-    // ヒーロー画像スライドショー（削除済み）
+    // ヒーロー画像スライドショー（3秒ごとに切り替え）
+    (function initHeroSlider() {
+        const slides = document.querySelectorAll('.hero-slide');
+        if (slides.length <= 1) return;
+
+        let current = 0;
+        setInterval(function() {
+            slides[current].classList.remove('active');
+            current = (current + 1) % slides.length;
+            slides[current].classList.add('active');
+        }, 3000);
+    })();
 
     // ヘッダースクロール時のシャドウ
     window.addEventListener('scroll', function() {
